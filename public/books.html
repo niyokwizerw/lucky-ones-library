@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Ones Library | Books</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">✨ Lucky Ones Library</div>
+    <div class="menu">
+        <a href="index.html">Home</a>
+        <a href="books.html" class="active">Books</a>
+        <a href="poems.html">Poems</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin-login.html" id="adminBtn" style="display:none; background:rgba(185,147,90,0.15); color:var(--gold-main);">
+            <i class="fas fa-lock"></i> Admin
+        </a>
+        <a href="#" id="logoutBtn" onclick="adminLogout()" style="display:none; color:#e74c3c;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+    <div class="search-box">
+        <input type="text" id="bookSearch" placeholder="Search books & poems...">
+    </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <p class="page-header-tag"><i class="fas fa-book-open"></i> &nbsp; Collection</p>
+    <h1>Our <span style="color:var(--gold-main);">Books</span></h1>
+    <p>Pick a book and dive into wisdom</p>
+</div>
+
+<div class="container">
+
+    <div style="margin-bottom:28px;">
+        <a href="index.html" class="btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+    </div>
+
+    <div id="allBooksGrid" class="books-grid">
+        <p style="color:var(--text-muted);">Loading books...</p>
+    </div>
+
+</div>
+
+<!-- BOOK READER MODAL -->
+<div id="bookModal" class="modal-overlay">
+    <div class="modal-box">
+
+        <button class="modal-close" onclick="closeBook()">&times;</button>
+        <h1 id="mTitle"></h1>
+        <div id="mContent" class="modal-content"></div>
+
+        <div class="modal-actions">
+            <button class="btn-like" onclick="likeBook()">
+                <i class="fas fa-heart"></i> Like &nbsp;<span id="mLikeCount">0</span>
+            </button>
+            <a id="mReadPdf" href="#" target="_blank" rel="noopener" class="btn-secondary" style="display:none;">
+                <i class="fas fa-file-pdf"></i> Read PDF
+            </a>
+            <a id="mDownload" href="#" class="btn-download" style="display:none;">
+                <i class="fas fa-download"></i> Download PDF
+            </a>
+        </div>
+
+        <!-- AI assistant (filled in by script.js when it is switched on) -->
+        <div id="bookAI"></div>
+
+        <div class="comments-section">
+            <h3><i class="fas fa-comments"></i> Comments</h3>
+            <div class="comments-list" id="mCommentsList"></div>
+            <div class="form-group">
+                <label>Your Email</label>
+                <input type="email" id="cEmail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Your Comment</label>
+                <textarea id="cText" rows="3" placeholder="Share your thoughts..."></textarea>
+            </div>
+            <button class="btn-primary" onclick="submitComment()">
+                <i class="fas fa-paper-plane"></i> Send Comment
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div class="page-padding"></div>
+
+<footer>
+    <marquee>MISSION: To spread wisdom through poetry and literature &nbsp;|&nbsp; VISION: To be the leading digital library now and onwards &nbsp;|&nbsp; Lucky Ones Library © 2025</marquee>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    function checkAdminSession() {
+        const admin = sessionStorage.getItem('isAdmin') === 'true';
+        document.getElementById('logoutBtn').style.display = admin ? 'inline-block' : 'none';
+        document.getElementById('adminBtn').style.display  = admin ? 'none' : 'inline-block';
+    }
+    function adminLogout() {
+        sessionStorage.removeItem('isAdmin');
+        window.location.reload();
+    }
+    checkAdminSession();
+</script>
+</body>
+</html>

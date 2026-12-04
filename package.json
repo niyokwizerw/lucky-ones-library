@@ -1,10 +1,11 @@
+
 {
   "name": "luckyoneslibrary",
   "version": "1.0.0",
   "description": "Lucky Ones Library - poetry and literature library",
-  "main": "backend/server.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node backend/server.js"
+    "start": "node server.js"
   },
   "engines": {
     "node": ">=20.19.0"
